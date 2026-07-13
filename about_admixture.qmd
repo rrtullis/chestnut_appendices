@@ -1,0 +1,39 @@
+---
+title: "The ADMIXTURE Method"
+---
+
+### About ADMIXTURE
+
+[ADMIXTURE](https://dalexander.github.io/admixture/index.html) is a software tool that uses maximum-likelihood estimation to estimate both individual ancestries and population allele frequencies from genotype data. Originally published in 2009 by D.H. Alexander, J. Novembre, and K. Lange, it has since seen widespread use in the field of population genetics.
+
+### How It Works
+
+Suppose we assume there are K distinct ancestral populations which our samples come from. If out goal is to determine how our samples fit into these populations, we must estimate two matrices:  
+
+**Q**, the proportion of each individual's genome that was inherited from each of the K populations
+
+**F**, the allele frequencies of each of the K populations  
+
+All together, that means we must estimate ((**number of individuals**) + (**number of SNPs**)) * **K** parameters. In our project, we had 64 individuals and 7226 alleles that came from 2 populations - that's (64 + 7226) * 2 = 14,580 parameters to estimate!
+
+With that many parameters, trying every possible combination to find the best one would be impossible. Instead, ADMIXTURE uses a block relaxation approach. Rather than try to estimate everything at once, the algorithm alternates between two simpler problems - estimating Q and estimating F. First, it assumes the current values in F are correct and freezes them in place. It then estimates Q to maximize the likelihood of the observed data (genotypes), holding F constant. Next, it freezes Q, then optimizes F in the same way. This alternating process repeats until the changes in Q and F become negligible.
+
+The processes of estimating Q and F can be further subdivided. In Q, each individual's ancestry proportions can be estimated independently. Likewise, in F, each SNPs frequency can be optimized independently. While this allows for much faster computation, it does introduce the assumption of linkage equilibrium to the model - that is, the assumption that the value of each observed allele is independent of other alleles.
+
+For further information regarding the methods implemented in ADMIXTURE, we encourage you to read [Alexander et al. (2009)](https://dalexander.github.io/preprints/admixture-preprint.pdf).
+
+### Choosing K
+
+K, the number of populations or 'clusters', is often unknown. ADMIXTURE implements a cross-validation procedure that can assist in choosing an appropriate value of K for its input data. By default, this procedure splits the input data into 5 folds. For each fold in turn, ADMIXTURE:  
+
+1. Masks that fold's genotype data by temporarily converting it to 'MISSING'  
+2. Uses the masked fold + the 4 unmasked folds to estimate Q and F  
+3. Predict each masked genotype by its expected value given the estimates of Q and P  
+4. Generate a prediction error using a binomial deviance residual  
+
+The average of these 5 prediction errors is known as the 'cross-validation error' or 'CV error' of ADMIXTURE for that value of K, and is a quantity you want to minimize when choosing K. See Section 2.1 of [ADMIXTURE's user manual](https://dalexander.github.io/admixture/admixture-manual.pdf) for more information on this cross-validation procedure.
+
+### References
+
+1. D.H. Alexander, J. Novembre, and K. Lange. Fast model-based estimation of ancestry in unrelated individuals. *Genome Research*, 19:1655–1664, 2009.
+2. D.H. Alexander, S.S. Shringarpure, J. Novembre, and K. Lange. ADMIXTURE 1.4 Software Manual. https://dalexander.github.io/admixture/admixture-manual.pdf, 2026.

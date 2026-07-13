@@ -7,7 +7,10 @@ website:
     left:
       - href: index.qmd
         text: Home
-      - about.qmd
+      - href: about_admixture.qmd
+        text: Clustering
+      - href: Reagan_Tullis_Chestnut_Poster.pdf
+        text: Poster PDF
 
 format:
   html:
