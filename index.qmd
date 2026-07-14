@@ -1,7 +1,6 @@
 ---
-title: "chestnut_appendices"
+title: "Inferring the geographic origin of northwestern American Chestnut trees using ADMIXTURE"
 ---
 
-This is a Quarto website.
-
-To learn more about Quarto websites visit <https://quarto.org/docs/websites>.
+This site contains supplementary information for the project "Inferring the geographic origin of northwestern
+American Chestnut trees using ADMIXTURE" presented at the International Conference of Undergraduate Research. For more information on the clustering method used to infer chestnut tree population groups, click [here](https://rrtullis.github.io/chestnut_appendices/about_admixture.html). To view or download the poster presented at ICUR 2026, click [here](https://rrtullis.github.io/chestnut_appendices/Reagan_Tullis_Chestnut_Poster.pdf).
