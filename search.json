@@ -2,9 +2,9 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "chestnut_appendices",
+    "title": "Inferring the geographic origin of northwestern American Chestnut trees using ADMIXTURE",
     "section": "",
-    "text": "This is a Quarto website.\nTo learn more about Quarto websites visit https://quarto.org/docs/websites."
+    "text": "This site contains supplementary information for the project “Inferring the geographic origin of northwestern American Chestnut trees using ADMIXTURE” presented at the International Conference of Undergraduate Research. For more information on the clustering method used to infer chestnut tree population groups, click here. To view or download the poster presented at ICUR 2026, click here."
   },
   {
     "objectID": "about_admixture.html",
@@ -12,12 +12,5 @@
     "title": "The ADMIXTURE Method",
     "section": "",
     "text": "About ADMIXTURE\nADMIXTURE is a software tool that uses maximum-likelihood estimation to estimate both individual ancestries and population allele frequencies from genotype data. Originally published in 2009 by D.H. Alexander, J. Novembre, and K. Lange, it has since seen widespread use in the field of population genetics.\n\n\nHow It Works\nSuppose we assume there are K distinct ancestral populations which our samples come from. If out goal is to determine how our samples fit into these populations, we must estimate two matrices:\nQ, the proportion of each individual’s genome that was inherited from each of the K populations\nF, the allele frequencies of each of the K populations\nAll together, that means we must estimate ((number of individuals) + (number of SNPs)) * K parameters. In our project, we had 64 individuals and 7226 alleles that came from 2 populations - that’s (64 + 7226) * 2 = 14,580 parameters to estimate!\nWith that many parameters, trying every possible combination to find the best one would be impossible. Instead, ADMIXTURE uses a block relaxation approach. Rather than try to estimate everything at once, the algorithm alternates between two simpler problems - estimating Q and estimating F. First, it assumes the current values in F are correct and freezes them in place. It then estimates Q to maximize the likelihood of the observed data (genotypes), holding F constant. Next, it freezes Q, then optimizes F in the same way. This alternating process repeats until the changes in Q and F become negligible.\nThe processes of estimating Q and F can be further subdivided. In Q, each individual’s ancestry proportions can be estimated independently. Likewise, in F, each SNPs frequency can be optimized independently. While this allows for much faster computation, it does introduce the assumption of linkage equilibrium to the model - that is, the assumption that the value of each observed allele is independent of other alleles.\nFor further information regarding the methods implemented in ADMIXTURE, we encourage you to read Alexander et al. (2009).\n\n\nChoosing K\nK, the number of populations or ‘clusters’, is often unknown. ADMIXTURE implements a cross-validation procedure that can assist in choosing an appropriate value of K for its input data. By default, this procedure splits the input data into 5 folds. For each fold in turn, ADMIXTURE:\n\nMasks that fold’s genotype data by temporarily converting it to ‘MISSING’\n\nUses the masked fold + the 4 unmasked folds to estimate Q and F\n\nPredict each masked genotype by its expected value given the estimates of Q and P\n\nGenerate a prediction error using a binomial deviance residual\n\nThe average of these 5 prediction errors is known as the ‘cross-validation error’ or ‘CV error’ of ADMIXTURE for that value of K, and is a quantity you want to minimize when choosing K. See Section 2.1 of ADMIXTURE’s user manual for more information on this cross-validation procedure.\n\n\nReferences\n\nD.H. Alexander, J. Novembre, and K. Lange. Fast model-based estimation of ancestry in unrelated individuals. Genome Research, 19:1655–1664, 2009.\nD.H. Alexander, S.S. Shringarpure, J. Novembre, and K. Lange. ADMIXTURE 1.4 Software Manual. https://dalexander.github.io/admixture/admixture-manual.pdf, 2026."
-  },
-  {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "About",
-    "section": "",
-    "text": "About this site"
   }
 ]
